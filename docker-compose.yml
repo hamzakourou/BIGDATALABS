@@ -1,0 +1,42 @@
+version: '3'
+services:
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    container_name: hadoop-master
+    ports:
+      - "9870:9870"
+      - "9000:9000"
+    environment:
+      - CLUSTER_NAME=hadoop-cluster
+    volumes:
+      - namenode:/hadoop/dfs/name
+    networks:
+      - hadoop
+
+  datanode1:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: hadoop-slave1
+    environment:
+      - SERVICE_PRECONDITION=hadoop-master:9870
+    volumes:
+      - datanode1:/hadoop/dfs/data
+    networks:
+      - hadoop
+
+  datanode2:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: hadoop-slave2
+    environment:
+      - SERVICE_PRECONDITION=hadoop-master:9870
+    volumes:
+      - datanode2:/hadoop/dfs/data
+    networks:
+      - hadoop
+
+volumes:
+  namenode:
+  datanode1:
+  datanode2:
+
+networks:
+  hadoop:
